@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1d13">
+<title>Namma Quests</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%239b2a1c'/><text x='16' y='24' font-size='22' text-anchor='middle' fill='%23f0e0ba' font-family='serif'>?</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="map" aria-label="Quest map of Bengaluru"></main>
+<div id="paper" aria-hidden="true"></div>
+
+<header id="top">
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+    <input id="search" type="search" placeholder="Search quests and places" aria-label="Search quests and places" autocomplete="off"></label>
+  <div id="filters" role="group" aria-label="Quest types"></div>
+  <div id="notice" role="status" hidden></div>
+  <button id="tracker" hidden></button>
+</header>
+
+<div id="tools">
+  <button id="scout" aria-pressed="false">Scout</button>
+  <button id="locate">Find me</button>
+</div>
+
+<section id="panel" hidden aria-live="off"></section>
+
+<nav id="bar">
+  <button data-tab="map" aria-current="page">Map</button>
+  <button data-tab="quests">Quests</button>
+  <button data-tab="journal">Journal</button>
+  <div id="total"></div>
+</nav>
+
+<div id="welcome" class="veil" role="dialog" aria-modal="true" aria-labelledby="wt">
+  <div class="card">
+    <h1 id="wt">Namma Quests</h1>
+    <p>Bengaluru is full of side quests. Pick a marker, go there, and fill in the map.</p>
+    <button class="primary" id="begin">Use my location</button>
+    <button class="plain" id="beginScout">Look around without location</button>
+    <small>Your location, visits and photos stay on this device.</small>
+  </div>
+</div>
+<div id="done" class="veil" role="dialog" aria-modal="true" aria-labelledby="dt" hidden></div>
+<input id="photo" type="file" accept="image/*" hidden>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
